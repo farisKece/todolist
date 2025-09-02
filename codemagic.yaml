@@ -1,0 +1,31 @@
+workflows:
+  flutter_debug:
+    name: Flutter Debug Build
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Flutter pub get
+        script: flutter pub get
+      - name: Build Android APK (debug)
+        script: flutter build apk --debug
+      - name: Build iOS (debug)
+        script: |
+          flutter build ios --debug --no-codesign
+    artifacts:
+      - build/app/outputs/**/*.apk
+      - build/ios/iphoneos/*.app
+    publishing:
+      email:
+        recipients:
+          - you@example.com
